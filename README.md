@@ -68,7 +68,7 @@ A workflow is included at `.github/workflows/ci.yml` that runs on pushes and PRs
 > Badge (enable after first run):
 >
 > ```md
-> ![CI](https://github.com/<org>/<repo>/actions/workflows/ci.yml/badge.svg)
+> ![CI](https://github.com/massieuxalexandre/Full_DevOps_Lab/actions/workflows/ci.yml/badge.svg)
 > ```
 
 ---

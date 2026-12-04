@@ -7,9 +7,15 @@ import { getPackageInfo, getRuntimeInfo } from '../../utils/appInfo.js'
 
 const router = Router()
 
+/**
+ * Builds the /info JSON payload by merging package and runtime metadata.
+ */
+export function buildInfoPayload () {
+  return { ...getPackageInfo(), ...getRuntimeInfo() }
+}
+
 router.get('/info', (_req, res) => {
-  const info = { ...getPackageInfo(), ...getRuntimeInfo() }
-  res.status(200).json(info)
+  res.status(200).json(buildInfoPayload())
 })
 
 export default router

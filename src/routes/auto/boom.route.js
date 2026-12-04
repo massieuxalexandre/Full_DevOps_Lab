@@ -5,10 +5,17 @@ import { Router } from 'express'
 
 const router = Router()
 
-router.get('/boom', (_req, _res, next) => {
-  const err = new Error('Boom!')
+/**
+ * Creates a standardized 500 Error for testing the global error handler.
+ */
+export function createBoomError (message = 'Boom!') {
+  const err = new Error(message)
   err.status = 500
-  next(err)
+  return err
+}
+
+router.get('/boom', (_req, _res, next) => {
+  next(createBoomError())
 })
 
 export default router

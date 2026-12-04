@@ -6,13 +6,16 @@ import { describe, it, expect } from 'vitest'
 import { formatStatus } from '../../src/utils/status.js'
 
 describe('formatStatus', () => {
-  it('throws on negative', () => {
+  it('throws on negative or non-finite values', () => {
     expect(() => formatStatus(-1)).toThrow('invalid uptime')
+    expect(() => formatStatus(Number.NaN)).toThrow('invalid uptime')
   })
   it('warming-up under 60s', () => {
+    expect(formatStatus(0)).toBe('warming-up')
     expect(formatStatus(10)).toBe('warming-up')
   })
   it('healthy under 1h', () => {
+    expect(formatStatus(60)).toBe('healthy')
     expect(formatStatus(3599)).toBe('healthy')
   })
   it('steady at or after 1h', () => {

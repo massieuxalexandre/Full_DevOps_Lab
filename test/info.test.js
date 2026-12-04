@@ -18,6 +18,9 @@ describe('GET /info', () => {
 
   it('has plausible node version & non-negative uptime', async () => {
     const res = await request(app).get('/info')
+    expect(res.headers['content-type']).toMatch(/application\/json/)
+    expect(res.body.name).toBe('devops-lab-student-project')
+    expect(res.body.version).toMatch(/^\d+\.\d+\.\d+/)
     expect(res.body.node).toMatch(/^v\d+\.\d+\.\d+/)
     expect(res.body.uptime).toBeGreaterThanOrEqual(0)
   })

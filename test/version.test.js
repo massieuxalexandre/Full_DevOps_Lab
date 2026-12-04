@@ -12,6 +12,7 @@ describe('GET /version', () => {
     expect(res.status).toBe(200)
     expect(typeof res.body.version).toBe('string')
     expect(res.body.version.length).toBeGreaterThan(0)
+    expect(res.body.version).toMatch(/^\d+\.\d+\.\d+/)
   })
 
   it('responds with JSON content-type', async () => {

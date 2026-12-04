@@ -8,8 +8,9 @@ import { getPackageInfo, getRuntimeInfo } from '../../src/utils/appInfo.js'
 describe('getPackageInfo', () => {
   it('returns name and version', () => {
     const info = getPackageInfo()
-    expect(info).toHaveProperty('name')
+    expect(info).toHaveProperty('name', 'devops-lab-student-project')
     expect(info).toHaveProperty('version')
+    expect(info.version).toMatch(/^\d+\.\d+\.\d+/)
   })
 })
 
